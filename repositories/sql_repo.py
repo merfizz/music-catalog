@@ -49,7 +49,10 @@ class SQLCatalogRepository(CatalogRepository):
         with self.db.get_session() as session:
             return (
                 session.query(Album)
-                .options(joinedload(Album.tracks).joinedload(Track.genre))
+                .options(
+                    joinedload(Album.tracks).joinedload(Track.genre),
+                    joinedload(Album.tracks).joinedload(Track.album),
+                )
                 .order_by(Album.artist, Album.release_year)
                 .all()
             )
@@ -58,7 +61,10 @@ class SQLCatalogRepository(CatalogRepository):
         with self.db.get_session() as session:
             return (
                 session.query(Album)
-                .options(joinedload(Album.tracks).joinedload(Track.genre))
+                .options(
+                    joinedload(Album.tracks).joinedload(Track.genre),
+                    joinedload(Album.tracks).joinedload(Track.album),
+                )
                 .filter(Album.id == album_id)
                 .first()
             )
@@ -161,11 +167,12 @@ class SQLCatalogRepository(CatalogRepository):
             playlist = Playlist(name=name.strip(), description=description.strip())
             if track_ids:
                 tracks = session.query(Track).filter(Track.id.in_(track_ids)).all()
-                playlist.tracks = tracks
+                by_id = {t.id: t for t in tracks}
+                playlist.tracks = [by_id[tid] for tid in track_ids if tid in by_id]
             session.add(playlist)
             session.commit()
             return self.get_playlist_by_id(playlist.id)
-
+        
     def get_all_playlists(self) -> list[Playlist]:
         with self.db.get_session() as session:
             return (
