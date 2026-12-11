@@ -15,7 +15,7 @@ class ConsoleUI:
 
     def run(self):
         while True:
-            print("\n=== Музыкальный каталог ===")
+            print("\n Музыкальный каталог ")
             print("1. Жанры")
             print("2. Альбомы")
             print("3. Треки")
@@ -74,7 +74,7 @@ class ConsoleUI:
     # Жанры
     def _genres_menu(self):
         while True:
-            print("\n-- Жанры --")
+            print("\n Жанры ")
             print("1. Показать все жанры")
             print("2. Добавить жанр")
             print("0. Назад")
@@ -109,7 +109,7 @@ class ConsoleUI:
     # Альбомы
     def _albums_menu(self):
         while True:
-            print("\n-- Альбомы --")
+            print("\n Альбомы ")
             print("1. Показать все альбомы")
             print("2. Подробнее об альбоме")
             print("3. Добавить альбом")
@@ -202,7 +202,7 @@ class ConsoleUI:
     # Треки
     def _tracks_menu(self):
         while True:
-            print("\n-- Треки --")
+            print("\n Треки ")
             print("1. Показать все треки")
             print("2. Добавить трек")
             print("3. Оценить трек")
@@ -300,7 +300,7 @@ class ConsoleUI:
     # Плейлисты
     def _playlists_menu(self):
         while True:
-            print("\n-- Плейлисты --")
+            print("\n Плейлисты ")
             print("1. Показать все плейлисты")
             print("2. Открыть плейлист")
             print("3. Создать плейлист вручную")
@@ -442,7 +442,7 @@ class ConsoleUI:
     # Статистика
     def _show_stats(self):
         stats = self.catalog.get_stats()
-        print("\n-- Статистика каталога --")
+        print("\n Статистика каталога ")
         print(f"Жанров: {stats['genres_count']}")
         print(f"Альбомов: {stats['albums_count']}")
         print(f"Треков: {stats['tracks_count']}")
